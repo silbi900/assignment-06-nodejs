@@ -42,16 +42,16 @@ const server = http.createServer((req, res) => {
   const url = req.url;
 
   if (url === '/' || url === '/home') {
-    sendHTML(
-      res, 
-      200, 
-      'Home Page', 
-      'Welcome to Home Page', 
-      'This is the simple home page of our core Node.js server application.'
-    );
+    sendHTML(res, 200, 'Home Page', 'Welcome to Home Page', 'This is the simple home page.');
+  } else if (url === '/about') {
+    sendHTML(res, 200, 'About Page', 'About Us', 'Learn more about our mission and vision.');
+  } else if (url === '/contact') {
+    sendHTML(res, 200, 'Contact Page', 'Contact Us', 'Feel free to reach out to us at support@example.com.');
   } else {
-    res.writeHead(200, { 'Content-Type': 'text/plain' });
-    res.end('Other pages coming soon...');
+    sendHTML(res, 404, '404 Not Found', '404 - Page Not Found', 'Oops! The page you are looking for does not exist.');
   }
 });
 
+server.listen(PORT, () => {
+  console.log(`Server is running successfully on port ${PORT}`);
+});
